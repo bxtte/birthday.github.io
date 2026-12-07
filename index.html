@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>З Днем народження! 🎂</title>
+<link rel="stylesheet" href="style.css">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+
+  background-image: url("background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 550px;
+  padding: 45px 25px;
+  text-align: center;
+  background: rgba(255,255,255,0.85);
+  border-radius: 30px;
+  box-shadow: 0 15px 50px #a94b7160;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #e84375;
+  font-size: clamp(30px, 7vw, 46px);
+  margin: 15px 0;
+}
+
+.cake {
+  font-size: 85px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+p {
+  color: #70445d;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+button {
+  border: none;
+  padding: 15px 30px;
+  border-radius: 30px;
+  background: #e84375;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #c72c60;
+}
+
+#surprise {
+  display: none;
+  color: #e84375;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  font-size: 45px;
+  animation: float 9s infinite ease-in;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-120vh) rotate(25deg);
+  }
+}
+
+.heart {
+  color: #ff477e;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="tenor-gif-embed"
+     data-postid="6201622217547275472"
+     data-share-method="host"
+     data-aspect-ratio="1"
+     data-width="100%">
+  <a href="https://tenor.com/view/happy-happy-happy-gif-6201622217547275472">
+    Happy Happy Happy Sticker
+  </a>
+</div>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+  <h1>Вітаю зі святом!</h1>
+
+  <p>
+    Вітаю з круглою датою! Двадцять років — це час світлих надій і великих відкриттів. Бажаю міцного здоров’я, гармонії в душі та підтримки найближчих людей у кожному кроці! ✨
+  </p>
+
+  <p>
+    Нехай кожен день буде наповнений радістю,
+    посмішками та незабутніми моментами! 💖
+  </p>
+
+  <div style="font-size:35px">🎁 🎈 🥳</div>
+
+ <button onclick="window.location.href='birthday-cake.html'">
+  Відкрити тортик
+</button>
+
+  <div id="surprise">
+    <br>
+    Нехай усі мрії здійснюються! 🌟
+  </div>
+
+
+<script>
+function surprise() {
+  document.getElementById("surprise").style.display = "block";
+
+  for(let i = 0; i < 70; i++) {
+    let confetti = document.createElement("div");
+    confetti.innerHTML = ["🎉","✨","💖","🎊","⭐"][
+      Math.floor(Math.random()*5)
+    ];
+
+    confetti.style.position = "fixed";
+    confetti.style.left = Math.random()*100 + "vw";
+    confetti.style.top = "-30px";
+    confetti.style.fontSize = "25px";
+    confetti.style.zIndex = "10";
+    confetti.style.transition = "transform 3s linear";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+      confetti.style.transform =
+        `translateY(${window.innerHeight+100}px) rotate(500deg)`;
+    }, 50);
+
+    setTimeout(() => confetti.remove(), 3500);
+  }
+}
+
+const photos = [
+  "photo1.png",
+  "photo2.png",
+  "photo3.png",
+  "photo4.png",
+  "photo5.png",
+  "photo6.png",
+  "photo7.png",
+  "photo8.png",
+  "photo9.png",
+  "photo10.png",
+  "photo11.png"
+];
+
+for(let i = 0; i < 12; i++) {
+  let photo = document.createElement("img");
+
+  photo.src = photos[i % photos.length];
+  photo.className = "balloon";
+
+  photo.style.width = "50px";
+  photo.style.height = "50px";
+  photo.style.objectFit = "contain";
+  photo.style.left = Math.random()*100 + "vw";
+  photo.style.animationDelay = Math.random()*6 + "s";
+  photo.style.animationDuration = (7+Math.random()*6)+"s";
+
+  document.body.appendChild(photo);
+}
+</script>
+
+</body>
+</html>
