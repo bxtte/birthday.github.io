@@ -1,11 +1,11 @@
 .tenor-gif-embed {
-  max-width: 220px;
+  max-width: 130px;
   margin: 0 auto 15px;
   border-radius: 20px;
   overflow: hidden;
 }
 body {
-    min-height: 110vh;
+    min-height: 300vh;
   font-family: 'Nunito', sans-serif;
   overflow-x: hidden;
 overflow-y: auto;
